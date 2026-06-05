@@ -1,5 +1,7 @@
 "use client"
 
+// hermes-monitor: agentic-stack dashboard
+
 import { useEffect, useState } from "react"
 import Nav from "@/components/nav"
 import KpiCard from "@/components/kpi-card"
