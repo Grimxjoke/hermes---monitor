@@ -1,0 +1,125 @@
+{
+  "episodic": {
+    "count": 4,
+    "size": 1432,
+    "failures_14d": 0,
+    "latest": "2026-04-20T02:33:19.944616",
+    "daily": [
+      [
+        "2026-05-23",
+        0
+      ],
+      [
+        "2026-05-24",
+        0
+      ],
+      [
+        "2026-05-25",
+        0
+      ],
+      [
+        "2026-05-26",
+        0
+      ],
+      [
+        "2026-05-27",
+        0
+      ],
+      [
+        "2026-05-28",
+        0
+      ],
+      [
+        "2026-05-29",
+        0
+      ],
+      [
+        "2026-05-30",
+        0
+      ],
+      [
+        "2026-05-31",
+        0
+      ],
+      [
+        "2026-06-01",
+        0
+      ],
+      [
+        "2026-06-02",
+        0
+      ],
+      [
+        "2026-06-03",
+        0
+      ],
+      [
+        "2026-06-04",
+        0
+      ],
+      [
+        "2026-06-05",
+        0
+      ]
+    ]
+  },
+  "candidates": {
+    "staged": 0,
+    "graduated": 1,
+    "rejected": 0
+  },
+  "lessons": {
+    "count": 1,
+    "provisional": 0,
+    "accepted": [
+      {
+        "id": "lesson_422695ae5b2d",
+        "claim": "Always serialize timestamps in UTC to avoid cross-region comparison bugs",
+        "conditions": [
+          "always",
+          "avoid",
+          "bugs",
+          "comparison",
+          "cross-region",
+          "serialize"
+        ],
+        "evidence_ids": [
+          "2026-04-19T22:09:32.170652"
+        ],
+        "status": "accepted",
+        "accepted_at": "2026-04-19T22:09:32.223497",
+        "reviewer": "learn.py",
+        "rationale": "prior incidents with mixed local/UTC timestamps in order ledger",
+        "cluster_size": 1,
+        "canonical_salience": 8,
+        "confidence": 0.46,
+        "support_count": 0,
+        "contradiction_count": 0,
+        "supersedes": null,
+        "source_candidate": "422695ae5b2d"
+      }
+    ],
+    "from_md_fallback": false
+  },
+  "skills": {
+    "count": 13,
+    "names": [
+      "skillforge",
+      "memory-manager",
+      "git-proxy",
+      "debug-investigator",
+      "deploy-checklist",
+      "data-layer",
+      "data-flywheel",
+      "brain",
+      "design-md",
+      "tldraw",
+      "graphify",
+      "litprog-skill",
+      "opencode-acp"
+    ]
+  },
+  "last_dream_cycle": null,
+  "failing_skills": [],
+  "version": ""
+}

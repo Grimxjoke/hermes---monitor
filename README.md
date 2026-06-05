@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hermes Monitor
+
+A beautiful, dark-themed web dashboard for monitoring [Hermes Agent](https://github.com/bjesuiter/opencode-acp-skill) and the agentic-stack brain state.
+
+Built with **Next.js 16**, **Tailwind CSS 4**, and **Recharts**.
+
+## Features
+
+- **Overview** — KPI cards (episodes, lessons, failures, skills), 14-day activity sparkline, harness distribution
+- **Activity** — Detailed event timeline with success rate tracking
+- **Harnesses** — Agent distribution pie chart (Hermes, OpenCode, Claude Code, etc.)
+- **Lessons** — Accepted lessons feed with candidate review queue status
+- **Skills** — All loaded skills with failure indicators
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- Python 3 (for local `.agent/` data access)
+- An agentic-stack project with `.agent/` directory
+
+### Local Development
 
 ```bash
+# Install dependencies
+npm install
+
+# Start dev server (reads .agent/ live via API)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The API at `/api/brain` calls `show.py --json` from your `.agent/` directory.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Export brain data to public/data/
+npm run export-data
 
-## Learn More
+# Build for production
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+# Or deploy directly
+npx vercel --prod
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For Vercel, data is served from `public/data/brain.json` (static export).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+hermes-monitor/
+├── src/
+│   ├── app/
+│   │   ├── api/brain/route.ts    # API proxy to .agent/
+│   │   ├── page.tsx              # Overview dashboard
+│   │   ├── activity/page.tsx     # Activity timeline
+│   │   ├── harnesses/page.tsx    # Harness distribution
+│   │   ├── lessons/page.tsx      # Lessons & candidates
+│   │   └── skills/page.tsx       # Skills & failures
+│   ├── components/
+│   │   ├── nav.tsx               # Sidebar navigation
+│   │   ├── kpi-card.tsx          # Metric card component
+│   │   ├── sparkline.tsx         # Activity bar chart
+│   │   └── harness-pie.tsx       # Harness pie chart
+│   └── lib/
+│       ├── types.ts              # TypeScript types
+│       └── brain.ts              # Data fetching helpers
+├── scripts/
+│   └── export-data.mjs           # Data export for Vercel
+├── public/data/                  # Static data exports
+├── vercel.json
+└── next.config.ts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Color Palette
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Token | Color |
+|-------|-------|
+| Accent (purple) | `#BF5AF2` |
+| Blue | `#0A84FF` |
+| Green | `#30D158` |
+| Orange | `#FF9F0A` |
+| Red | `#FF453A` |
+| Background | `#0F172A` |
+| Card | `#1E293B` |
+
+## License
+
+MIT
